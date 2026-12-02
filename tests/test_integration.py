@@ -16,12 +16,16 @@ from urllib.parse import urlparse
 import pytest
 
 CRLF = "\r\n"
+# Captured at import: the `prov` fixture clears OBSCURA_BIN to isolate unit tests.
+_OBSCURA_BIN = os.environ.get("OBSCURA_BIN", "")
 
 
 @pytest.fixture
 def real_binary(prov):
-    binary = prov.find_obscura_binary({"binary": os.environ.get("OBSCURA_BIN", "")})
+    binary = prov.find_obscura_binary({"binary": _OBSCURA_BIN})
     if not binary:
+        if os.environ.get("OBSCURA_REQUIRE_INTEGRATION"):
+            pytest.fail(f"OBSCURA_REQUIRE_INTEGRATION set but no obscura binary (OBSCURA_BIN={_OBSCURA_BIN!r})")
         pytest.skip("obscura binary not installed")
     return binary
 

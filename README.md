@@ -26,8 +26,8 @@ The binary is looked up in this order: the `binary` setting / `OBSCURA_BIN`,
 
 ## Settings
 
-Plugin settings live in `plugins.entries.<plugin-id>.settings` and are declared in `plugin.yaml`, so they
-show up in `hermes plugins config <plugin-id>` and in the Desktop app under Settings → Plugins. Changes
+Plugin settings live in `plugins.entries.obscura.settings` and are declared in `plugin.yaml`, so they
+show up in `hermes plugins config obscura` and in the Desktop app under Settings → Plugins. Changes
 apply to the next browser session; no restart needed.
 
 | key | env override | default | effect |
@@ -42,7 +42,7 @@ apply to the next browser session; no restart needed.
 | `ready_timeout` | | 15 | seconds to wait for `/json/version` |
 
 ```bash
-hermes plugins config hermes-obscura     # interactive editor (id = install dir name; `obscura` for a manual install)
+hermes plugins config obscura           # interactive editor
 OBSCURA_STEALTH=1 hermes                 # one-off override
 ```
 
