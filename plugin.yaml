@@ -1,0 +1,19 @@
+name: obscura
+version: 0.1.0
+description: "Obscura (https://github.com/h4ckf0r0day/obscura) browser backend: runs browser_exec on a local Rust/V8 headless engine over CDP. Spawns `obscura serve` per session (or attaches to a running server); optional --stealth. Select with browser.cloud_provider: obscura."
+author: jags111
+license: MIT
+homepage: https://github.com/jags111/hermes-obscura
+tags: [browser, cdp, headless, obscura, scraping]
+kind: backend
+provides_browser_providers:
+  - obscura
+config_schema:
+  binary: {type: str, default: "", label: "Obscura binary", description: "Path to obscura(.exe). Empty = auto-detect (Scoop, Cargo, ~/.local/bin, PATH). Env OBSCURA_BIN overrides."}
+  url: {type: str, default: "", label: "Attach URL", description: "Running server to attach to, e.g. http://127.0.0.1:9222. Empty = spawn one `obscura serve` per session. Env OBSCURA_CDP_URL overrides."}
+  stealth: {type: bool, default: false, label: "Stealth", description: "Pass --stealth. Full TLS impersonation needs a *-stealth build. Env OBSCURA_STEALTH overrides."}
+  allow_private_network: {type: bool, default: false, label: "Allow private network", description: "Pass --allow-private-network (localhost/LAN targets)."}
+  proxy: {type: str, default: "", label: "Proxy", description: "Pass --proxy, e.g. http://host:port or socks5://host:port."}
+  user_agent: {type: str, default: "", label: "User agent", description: "Pass --user-agent."}
+  extra_args: {type: list, default: [], label: "Extra serve args", description: "Extra `obscura serve` flags, e.g. [\"--quiet\"]."}
+  ready_timeout: {type: int, default: 15, label: "Ready timeout (s)", description: "Seconds to wait for the CDP endpoint."}
